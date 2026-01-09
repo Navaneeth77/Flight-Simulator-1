@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Simulator 3D</title>
+
+    <!-- Cesium Library -->
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.107/Build/Cesium/Cesium.js"></script>
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.107/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Orbitron', monospace;
+        }
+
+        #cesiumContainer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Quick loading indicator (fades out quickly) */
+        #cesiumLoadingIndicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            color: #00ffff;
+            font-size: 20px;
+            animation: fadeOut 0.5s ease-in-out 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cesium Container -->
+    <div id="cesiumContainer"></div>
+
+    <!-- Quick loading indicator (disappears quickly) -->
+    <div id="cesiumLoadingIndicator">
+        <div style="text-align: center;">
+            <div style="font-size: 24px; margin-bottom: 10px; color: #ff0066;">🚀</div>
+            <div>Initializing Flight Simulator...</div>
+        </div>
+    </div>
+
+    <!-- Flight Simulator JavaScript -->
+    <script src="main.js"></script>
+
+    <!-- Remove loading indicator once Cesium is ready -->
+    <script>
+        // Check if Cesium is loaded every 100ms
+        function checkCesiumLoaded() {
+            if (typeof Cesium !== 'undefined') {
+                // Cesium is loaded, remove the loading indicator
+                const loadingIndicator = document.getElementById('cesiumLoadingIndicator');
+                if (loadingIndicator) {
+                    loadingIndicator.style.display = 'none';
+                }
+                return;
+            }
+            // Keep checking
+            setTimeout(checkCesiumLoaded, 100);
+        }
+
+        // Start checking
+        checkCesiumLoaded();
+
+        // Also remove after 3 seconds max (in case of issues)
+        setTimeout(() => {
+            const loadingIndicator = document.getElementById('cesiumLoadingIndicator');
+            if (loadingIndicator) {
+                loadingIndicator.style.display = 'none';
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
